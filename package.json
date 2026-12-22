@@ -1,0 +1,15 @@
+{
+  "name": "redumper2flac",
+  "main": "main.ts",
+  "type": "module",
+  "scripts": {
+    "install": "esbuild --bundle --platform=node --format=esm --minify --banner:js=\"#!/usr/bin/env node\" --outfile=redumper2flac main.ts && chmod +x ./redumper2flac && mv ./redumper2flac ~/.local/bin/"
+  },
+  "devDependencies": {
+    "@types/node": "26.6.12",
+    "esbuild": "0.28.2"
+  },
+  "dependencies": {
+    "better-cue-parser": "0.3.1"
+  }
+}
