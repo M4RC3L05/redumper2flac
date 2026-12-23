@@ -13,23 +13,22 @@ import { pipeline } from "node:stream/promises"
 import { parseArgs } from "node:util"
 
 /**
- * Converts a CUE sheet `MM:SS:FF` (Minutes:Seconds:Frames) timestamp into an exact
- * byte offset within a raw Red Book CD-DA `.bin` audio file.
+ * Red Book CD-DA sectors are 2352 bytes, and 1 seconds is represented by 74 frames.
+ * Which means if we want to convert a CUE sheet `MM:SS:FF` (Minutes:Seconds:Frames) timestamp,
+ * into a byte offset to where to start reading bin files or to strip the pregap to be appended on previous track,
+ * we need to determine the amount of bytes up to where the index is, so, if an index is `03:35:12` we do:
+ * - Convert timestamp to frames:
+ *    - 03 (MM) * 60 (seconds in one minute) + 35 (SS) 
+ *      = 215 seconds * 75 frames
+ *      = 16125 frames + 12 frames (FF)
+ *      = 16137 frames
+ * - Convert total frames into bytes:
+ *    - 16137 frames * 2352 bytes per sector
+ *      = 37954224 bytes
+ * 
+ * So the final formula ((MM * 60 + SS) * 75 + FF) * 2352
  *
- * ### Formula Breakdown
- * 1. **Time to Sectors (Frames):**
- *    - 1 minute = `60` seconds
- *    - 1 second = `75` CD-DA sectors/frames (`0`–`74` per second)
- *    - `totalFrames = (time.min * 60 + time.sec) * 75 + time.frame`
- *
- * 2. **Sectors (Frames) to Bytes:**
- *    - Red Book CD-DA audio is uncompressed 16-bit (`2` bytes) stereo (`2` channels) PCM at `44,100` Hz.
- *    - Samples per frame: `44,100 samples/sec ÷ 75 frames/sec = 588 stereo sample pairs/frame`.
- *    - Bytes per frame (sector): `588 samples × 2 channels × 2 bytes/sample = 2,352 bytes`.
- *    - `byteOffset = totalFrames * 2352`
- *
- * @see {@link https://wikipedia.org Red Book CD-DA Bit Rate & 2,352-Byte Sector Math (Wikipedia)}
- * @see {@link https://wikipedia.org CUE Sheet MSF Timecode Specification (Wikipedia)}
+ * @see {@link https://en.wikipedia.org/w/index.php?title=Compact_Disc_Digital_Audio#Technical_specifications}
  */
 
 const calculatePegapOffset = (time: ITime) => ((time.min * 60 + time.sec) * 75 + time.frame) * 2352
