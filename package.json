@@ -4,14 +4,8 @@
   "type": "module",
   "xo": {
     "rules": {
-      "@stylistic/quotes": [
-        "error",
-        "double"
-      ],
-      "@stylistic/object-curly-spacing": [
-        "error",
-        "always"
-      ]
+      "@stylistic/quotes": ["error", "double"],
+      "@stylistic/object-curly-spacing": ["error", "always"]
     }
   },
   "scripts": {

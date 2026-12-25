@@ -46,7 +46,7 @@ const work = async (fileIndex: number, cueSheet: ICueSheet, cueDir: string, flac
 	}
 
 	const fileTrack = file?.tracks?.at(0);
-	if (!fileTrack || (fileTrack as Track)?.type !== "AUDIO") {
+	if (!fileTrack || (fileTrack as Track).type !== "AUDIO") {
 		return;
 	}
 

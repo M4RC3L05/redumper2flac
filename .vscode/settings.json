@@ -2,6 +2,7 @@
   "editor.formatOnSave": true,
   "xo.enable": true,
   "xo.format.enable": true,
+  "json.format.enable": false,
   "[typescript]": {
     "editor.defaultFormatter": "samverschueren.linter-xo"
   }
