@@ -67,7 +67,7 @@ FILE "track02.bin" BINARY
       TRACKNUMBER=01
       ISRC=USRC17607839"
     `);
-      // 1764 * 4 (16b 2bytes + stereo 2bytes) = 7056 = 2352 * 2 (track1.bin) + 2352 (track2.bin index 1 [1 frame])
+      // 1764 stereo samples * 4 bytes (2 bytes/channel * 2 channels) = 7056 bytes = 2 frames [2352 * 2] (track01.bin) + 1 pregap frame [2352 * 1] (track02.bin before INDEX 01)
       expect(track1samples.trim()).toEqual("1764");
 
       const track2stat = await stat(resolve(tempD, "flac", "02. Second Track.flac"));
@@ -87,7 +87,7 @@ FILE "track02.bin" BINARY
       TITLE=Second Track
       TRACKNUMBER=02"
     `);
-      // 1176 * 4 (16b 2bytes + stereo 2bytes) = 4704 = 2352 * 3 (track2.bin) - 2352 (track2.bin index 1 [1 frame])
+      // 1176 stereo samples * 4 bytes (2 bytes/channel * 2 channels) = 4704 bytes = 3 frames [2352 * 3] (track02.bin) - 1 pregap frame [2352 * 1] (before INDEX 01)
       expect(track2samples.trim()).toEqual("1176");
     });
   });
@@ -140,45 +140,45 @@ FILE "track03.bin" BINARY
       expect(res.stdout.toString("utf8")).not.toContain("rejected");
       expect(res.stderr.toString("utf8")).toEqual("");
 
-      const track1stat = await stat(resolve(tempD, "flac", "02. Stage 1 Theme.flac"));
-      const track1tags = spawnSync("metaflac", [
-        "--export-tags-to=-",
-        resolve(tempD, "flac", "02. Stage 1 Theme.flac"),
-      ]).stdout.toString("utf8");
-      const track1samples = spawnSync("metaflac", [
-        "--show-total-samples",
-        resolve(tempD, "flac", "02. Stage 1 Theme.flac"),
-      ]).stdout.toString("utf8");
-      expect(track1stat.size).not.toBe(0);
-      expect(track1tags.trim()).toMatchInlineSnapshot(`
-        "ALBUM=Mixed Mode Game Disc
-        ALBUMARTIST=PS1 Game Studio
-        ARTIST=PS1 Game Studio
-        TITLE=Stage 1 Theme
-        TRACKNUMBER=02"
-      `);
-      // 1764 * 4 (16b 2bytes + stereo 2bytes) = 7056 = 2352 * 2 (track2.bin) + 2352 (track3.bin index 1 [1 frame])
-      expect(track1samples.trim()).toEqual("1764");
-
-      const track2stat = await stat(resolve(tempD, "flac", "03. Boss Battle.flac"));
+      const track2stat = await stat(resolve(tempD, "flac", "02. Stage 1 Theme.flac"));
       const track2tags = spawnSync("metaflac", [
         "--export-tags-to=-",
-        resolve(tempD, "flac", "03. Boss Battle.flac"),
+        resolve(tempD, "flac", "02. Stage 1 Theme.flac"),
       ]).stdout.toString("utf8");
       const track2samples = spawnSync("metaflac", [
         "--show-total-samples",
-        resolve(tempD, "flac", "03. Boss Battle.flac"),
+        resolve(tempD, "flac", "02. Stage 1 Theme.flac"),
       ]).stdout.toString("utf8");
       expect(track2stat.size).not.toBe(0);
       expect(track2tags.trim()).toMatchInlineSnapshot(`
         "ALBUM=Mixed Mode Game Disc
         ALBUMARTIST=PS1 Game Studio
         ARTIST=PS1 Game Studio
+        TITLE=Stage 1 Theme
+        TRACKNUMBER=02"
+      `);
+      // 1764 stereo samples * 4 bytes (2 bytes/channel * 2 channels) = 7056 bytes = 2 audio frames [2352 * (75 * 2)] (track02.bin after 150-frame INDEX 01) + 1 pregap frame [2352 * 1] (track03.bin before INDEX 01)
+      expect(track2samples.trim()).toEqual("1764");
+
+      const track3stat = await stat(resolve(tempD, "flac", "03. Boss Battle.flac"));
+      const track3tags = spawnSync("metaflac", [
+        "--export-tags-to=-",
+        resolve(tempD, "flac", "03. Boss Battle.flac"),
+      ]).stdout.toString("utf8");
+      const track3samples = spawnSync("metaflac", [
+        "--show-total-samples",
+        resolve(tempD, "flac", "03. Boss Battle.flac"),
+      ]).stdout.toString("utf8");
+      expect(track3stat.size).not.toBe(0);
+      expect(track3tags.trim()).toMatchInlineSnapshot(`
+        "ALBUM=Mixed Mode Game Disc
+        ALBUMARTIST=PS1 Game Studio
+        ARTIST=PS1 Game Studio
         TITLE=Boss Battle
         TRACKNUMBER=03"
       `);
-      // 1176 * 4 (16b 2bytes + stereo 2bytes) = 4704 = 2352 * 3 (track3.bin) - 2352 (track3.bin index 1 [1 frame])
-      expect(track2samples.trim()).toEqual("1176");
+      // 1176 stereo samples * 4 bytes (2 bytes/channel * 2 channels) = 4704 bytes = 3 frames [2352 * 3] (track03.bin) - 1 pregap frame [2352 * 1] (before INDEX 01)
+      expect(track3samples.trim()).toEqual("1176");
     });
   });
 });
