@@ -1,0 +1,27 @@
+name: ci
+
+on: [push]
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+
+    steps:
+      - name: checkout code
+        uses: actions/checkout@v7.0.1
+
+      - name: setup node
+        uses: actions/setup-node@v7.2.0
+        with:
+          node-version: "lts/*"
+          check-latest: true
+          cache: "npm"
+
+      - name: install dependencies
+        run: npm ci
+
+      - name: run fmt check
+        run: npm run fmt:check
+
+      - name: run tests
+        run: npm test
