@@ -1,9 +1,13 @@
 {
   "editor.formatOnSave": true,
-  "xo.enable": true,
-  "xo.format.enable": true,
-  "json.format.enable": false,
+  "oxc.enable": true,
   "[typescript]": {
-    "editor.defaultFormatter": "samverschueren.linter-xo"
+    "editor.defaultFormatter": "oxc.oxc-vscode"
+  },
+  "[jsonc]": {
+    "editor.defaultFormatter": "oxc.oxc-vscode"
+  },
+  "[json]": {
+    "editor.defaultFormatter": "oxc.oxc-vscode"
   }
 }
