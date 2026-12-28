@@ -652,10 +652,10 @@ describe("work()", () => {
         [
           "      spawnResult:",
           "{
-                           status: [32m'fulfilled'[39m,
+                           status: 'fulfilled',
                            value: [
                              [
-                               [32m'aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa'[39m
+                               'aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa'
                              ]
                            ]
                          }",
@@ -663,13 +663,13 @@ describe("work()", () => {
         [
           "stderrSpawnResult:",
           "{
-                           status: [32m'fulfilled'[39m,
-                           value: [32m'aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa'[39m
+                           status: 'fulfilled',
+                           value: 'aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa'
                          }",
         ],
         [
           "   pipelineResult:",
-          "{ status: [32m'fulfilled'[39m, value: [90mundefined[39m }",
+          "{ status: 'fulfilled', value: undefined }",
         ],
         [],
       ]

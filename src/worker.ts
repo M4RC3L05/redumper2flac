@@ -17,7 +17,7 @@ type WorkArgs = {
 };
 
 const normalizeReport = (data: any, indent: number) =>
-  inspect(data, false, 1000, true)
+  inspect(data, false, 1000, process.stdout.hasColors?.() ?? false)
     .split("\n")
     .map((l, i) => (i === 0 ? l : `${" ".repeat(indent)}${l}`))
     .join("\n");
