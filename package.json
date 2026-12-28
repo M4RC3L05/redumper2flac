@@ -1,10 +1,11 @@
 {
   "name": "redumper2flac",
+  "version": "0.0.0",
   "license": "MIT",
   "type": "module",
   "main": "src/entry.ts",
   "scripts": {
-    "bin:install": "esbuild --bundle --platform=node --format=esm --minify --banner:js=\"#!/usr/bin/env node\" --outfile=redumper2flac src/entry.ts && chmod +x ./redumper2flac && mv ./redumper2flac ~/.local/bin/",
+    "bin:install": "esbuild --bundle --platform=node --format=esm --minify --banner:js=\"#!/usr/bin/env node\" --define:__VERSION__=\"\\\"$npm_package_version\\\"\" --outfile=redumper2flac src/entry.ts && chmod +x ./redumper2flac && mv ./redumper2flac ~/.local/bin/",
     "fmt:check": "oxfmt --check",
     "test": "vitest run"
   },
