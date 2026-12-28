@@ -1,5 +1,6 @@
 {
   "name": "redumper2flac",
+  "license": "MIT",
   "type": "module",
   "main": "src/entry.ts",
   "scripts": {
